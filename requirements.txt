@@ -1,0 +1,17 @@
+# Python 3.10. Versions below are the ones used to train the released model.
+#
+# PyTorch was built for CUDA 12.9 (needed for RTX 50xx / Blackwell GPUs). Install it first, e.g.
+#   pip install torch==2.8.0 torchvision==0.23.0 --index-url https://download.pytorch.org/whl/cu129
+torch==2.8.0
+torchvision==0.23.0
+
+# transformers 5.0.0.dev0, installed from this commit of the main branch
+transformers @ git+https://github.com/huggingface/transformers@26dbe643d1599e9550e279498ea0a23753953723
+lightning==2.5.2
+
+numpy==2.2.6
+pillow==11.3.0
+tqdm==4.65.2
+
+# optional: experiment logging (disable with WANDB_MODE=disabled)
+wandb==0.21.1
