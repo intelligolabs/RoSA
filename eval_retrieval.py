@@ -1,4 +1,4 @@
-# eval_retrieval.py — image<->text retrieval evaluation (R@1/5/10/25/50)
+# Image <-> text retrieval evaluation (R@1/5/10/25/50).
 
 import argparse
 import json

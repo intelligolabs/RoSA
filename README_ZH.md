@@ -66,20 +66,15 @@ pip install -r requirements.txt
 **第 2 步.** 下载权重和测试图像
 
 ```bash
-hf download qiuyuii/RoSA DOCCI.pth DCI.pth Sketchy.pth INSECT.pth --local-dir ckpt
-
-for DS in DOCCI DCI Sketchy INSECT; do
-  hf download qiuyuii/RoSA ${DS}_test.zip --repo-type dataset --local-dir datasets
-  unzip -qo datasets/${DS}_test.zip -d datasets
-done
+hf download qiuyuii/RoSA DOCCI.pth --local-dir ckpt
+hf download qiuyuii/RoSA DOCCI_test.zip --repo-type dataset --local-dir datasets
+unzip -qo datasets/DOCCI_test.zip -d datasets
 ```
 
 **第 3 步.** 评估
 
 ```bash
-for DS in DOCCI DCI Sketchy INSECT; do
-  python eval_retrieval.py --dataset data/test/${DS}_test.json --ckpt ckpt/${DS}.pth
-done
+python eval_retrieval.py --dataset data/test/DOCCI_test.json --ckpt ckpt/DOCCI.pth
 ```
 
 ---
@@ -89,19 +84,17 @@ done
 **第 1 步.** 下载训练图像、显著视图和 mask
 
 ```bash
-for DS in DOCCI DCI Sketchy INSECT; do
-  hf download qiuyuii/RoSA ${DS}_train.zip --repo-type dataset --local-dir datasets
-  unzip -qo datasets/${DS}_train.zip -d datasets
-done
+hf download qiuyuii/RoSA DOCCI_train.zip --repo-type dataset --local-dir datasets
+unzip -qo datasets/DOCCI_train.zip -d datasets
 ```
 
 **第 2 步.** 训练并评估
 
 ```bash
-WANDB_MODE=disabled bash scripts/main.sh DOCCI   # DOCCI | DCI | Sketchy | INSECT
+WANDB_MODE=disabled bash scripts/main.sh DOCCI
 ```
 
-权重和 `eval.txt` 保存在 `output/<DATASET>/` 下。如需记录到 Weights & Biases，设置 `WANDB_MODE=online`。
+权重和 `eval.txt` 保存在 `output/DOCCI/` 下。如需记录到 Weights & Biases，设置 `WANDB_MODE=online`。
 
 <details>
 <summary><b>训练 JSON 格式</b></summary>
@@ -135,8 +128,8 @@ WANDB_MODE=disabled bash scripts/main.sh DOCCI   # DOCCI | DCI | Sketchy | INSEC
 
 **数据**
 - [x] 训练 / 测试 JSON 列表
-- [ ] 测试图像（`<DATASET>_test.zip`）
-- [ ] 训练图像、显著视图和 mask（`<DATASET>_train.zip`）
+- [x] DOCCI 图像、显著视图和 mask（`DOCCI_test.zip`、`DOCCI_train.zip`）
+- [ ] DCI / Sketchy / INSECT 图像、显著视图和 mask
 
 ---
 

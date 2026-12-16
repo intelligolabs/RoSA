@@ -63,23 +63,18 @@ pip install torch==2.8.0 torchvision==0.23.0 --index-url https://download.pytorc
 pip install -r requirements.txt
 ```
 
-**Step 2.** Download checkpoints and test images
+**Step 2.** Download the checkpoint and test images
 
 ```bash
-hf download qiuyuii/RoSA DOCCI.pth DCI.pth Sketchy.pth INSECT.pth --local-dir ckpt
-
-for DS in DOCCI DCI Sketchy INSECT; do
-  hf download qiuyuii/RoSA ${DS}_test.zip --repo-type dataset --local-dir datasets
-  unzip -qo datasets/${DS}_test.zip -d datasets
-done
+hf download qiuyuii/RoSA DOCCI.pth --local-dir ckpt
+hf download qiuyuii/RoSA DOCCI_test.zip --repo-type dataset --local-dir datasets
+unzip -qo datasets/DOCCI_test.zip -d datasets
 ```
 
 **Step 3.** Evaluate
 
 ```bash
-for DS in DOCCI DCI Sketchy INSECT; do
-  python eval_retrieval.py --dataset data/test/${DS}_test.json --ckpt ckpt/${DS}.pth
-done
+python eval_retrieval.py --dataset data/test/DOCCI_test.json --ckpt ckpt/DOCCI.pth
 ```
 
 ---
@@ -89,19 +84,17 @@ done
 **Step 1.** Download training images, salient views and masks
 
 ```bash
-for DS in DOCCI DCI Sketchy INSECT; do
-  hf download qiuyuii/RoSA ${DS}_train.zip --repo-type dataset --local-dir datasets
-  unzip -qo datasets/${DS}_train.zip -d datasets
-done
+hf download qiuyuii/RoSA DOCCI_train.zip --repo-type dataset --local-dir datasets
+unzip -qo datasets/DOCCI_train.zip -d datasets
 ```
 
 **Step 2.** Train and evaluate
 
 ```bash
-WANDB_MODE=disabled bash scripts/main.sh DOCCI   # DOCCI | DCI | Sketchy | INSECT
+WANDB_MODE=disabled bash scripts/main.sh DOCCI
 ```
 
-The checkpoint and `eval.txt` are written to `output/<DATASET>/`. Set `WANDB_MODE=online` to log to Weights & Biases.
+The checkpoint and `eval.txt` are written to `output/DOCCI/`. Set `WANDB_MODE=online` to log to Weights & Biases.
 
 <details>
 <summary><b>Training JSON format</b></summary>
@@ -135,8 +128,8 @@ The checkpoint and `eval.txt` are written to `output/<DATASET>/`. Set `WANDB_MOD
 
 **Data**
 - [x] Train / test JSON lists
-- [ ] Test images (`<DATASET>_test.zip`)
-- [ ] Training images, salient views and masks (`<DATASET>_train.zip`)
+- [x] DOCCI images, salient views and masks (`DOCCI_test.zip`, `DOCCI_train.zip`)
+- [ ] DCI / Sketchy / INSECT images, salient views and masks
 
 ---
 

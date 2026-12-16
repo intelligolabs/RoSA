@@ -456,10 +456,6 @@ def get_args_parser():
     parser.add_argument('--lambda_background', type=float, default=0.5)
     parser.add_argument('--white_bg_type', type=str, default='hard', choices=['hard', 'soft'])
     parser.add_argument('--wandb_name', type=str, default='hard')
-    # Kept so existing launch scripts that pass these flags still work; not used.
-    parser.add_argument('--save_interval', default=1, type=int)
-    parser.add_argument('--world_size', default=1, type=int,
-                        help='number of distributed processes')
 
     return parser
 
